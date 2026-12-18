@@ -116,13 +116,64 @@ math{math-style:normal;font-size:1.08em}
 :focus-visible{outline:2px solid var(--hb);outline-offset:2px}
 @media(max-width:860px){.app{grid-template-columns:1fr}.rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule)}
  .grid{grid-template-columns:repeat(15,1fr)}.stagewrap{padding:20px 18px 100px}.chead h2{font-size:28px}}
+
+.mtop{display:none}
+.rail{display:flex;flex-direction:column}
+.railhead{order:0}.railmore{display:contents}.railmore .subs{order:1}.pills{order:2}.railmore .grid{order:3}.railmore .legend{order:4}.railmore .linkbtn{order:5;align-self:flex-start}.railmore .keys{order:6}
+button,.opt,.pill,.cell{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.raw{overflow-wrap:anywhere}.raw table{display:block;max-width:100%;overflow-x:auto}
+math{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+@media(max-width:860px){
+ .app{display:block}
+ .rail{position:sticky;top:0;z-index:15;height:auto;max-height:none;overflow:visible;padding:8px 14px 8px;border-right:0;border-bottom:1px solid var(--rule);background:rgba(246,247,249,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+ .railhead,.keys{display:none}
+ .mtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .mprog{margin:0;display:flex;flex-direction:column;line-height:1.2}
+ .mprog b{font-size:17px}.mprog span{font-size:12px;color:var(--pencil);font-variant-numeric:tabular-nums}
+ .mnav{display:flex;gap:6px}
+ .nbtn{min-width:44px;height:40px;border:1.5px solid var(--rule);background:#fff;border-radius:8px;font-size:22px;line-height:1;cursor:pointer}
+ .nbtn.wide{font-size:14px;font-weight:600;padding:0 12px}
+ .nbtn[aria-expanded=true]{border-color:var(--ink);background:#E9EBF0}
+ .nbtn:disabled{opacity:.35}
+ .pills{flex-wrap:nowrap;overflow-x:auto;margin:8px -14px 0;padding:0 14px 2px;scrollbar-width:none}
+ .pills::-webkit-scrollbar{display:none}
+ .pill{flex:none;padding:7px 14px}
+ .railmore{display:none;position:absolute;left:0;right:0;top:100%;max-height:70vh;overflow:auto;background:#fff;border-bottom:1px solid var(--rule);box-shadow:0 12px 24px rgba(28,37,65,.12);padding:14px 14px 18px}
+ .rail.open .railmore{display:block}
+ .railmore .subs{margin:0 0 14px}
+ .grid{grid-template-columns:repeat(8,1fr);gap:5px}
+ .cell{font-size:13px}
+ .stagewrap{padding:16px 16px 40px}
+ .stepper{margin:0 0 18px}.stepper button{font-size:13px;padding-top:6px}
+ .chead h2{font-size:26px;margin-bottom:10px}
+ .q{font-size:17px;line-height:1.65}
+ .opt{padding:12px;gap:12px;min-height:48px}
+ .opts:has(.t img){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .opts:has(.t img) .opt{flex-direction:column;align-items:flex-start;gap:6px;margin:0;height:100%}
+ .opts:has(.t img) .t img{max-height:none;width:100%;height:auto}
+ .opts:has(.t img) .tag{white-space:normal}
+ .actions:has(.btn.primary:not([hidden])){position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.96);margin:14px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+ .actions .btn.primary{flex:1;min-height:48px}
+ .rulebig{font-size:20px}
+ .learn,.fast,.orig,.pexp{font-size:16.5px}
+ .fast{padding:12px 14px}
+ .fast h3{line-height:1.6}
+ .beat{display:inline-block;margin:4px 0 0}
+ .panel{padding:20px 16px}
+}
 </style></head><body>
 <div class="app">
-<aside class="rail">
+<aside class="rail" id="rail">
+<div class="mtop">
+<p class="mprog"><b id="mcur">Soal</b><span id="mdone"></span></p>
+<div class="mnav"><button type="button" class="nbtn" id="mprev" aria-label="Soal sebelumnya">‹</button><button type="button" class="nbtn" id="mnext" aria-label="Soal berikutnya">›</button>
+<button type="button" class="nbtn wide" id="mlist" aria-expanded="false" aria-controls="railmore">Daftar soal</button></div>
+</div>
+<div class="railhead">
 <h1>Kuasai 55 soal yang salah</h1>
 <p class="src">Try Out SKD CASN 2027 Part 42, Privat Alfaiz</p>
 <p class="big"><b id="donecount">0</b><span>dari 55 soal sudah paham</span></p>
-<ul class="subs"><li data-sub="TWK"><span class="sname"><span class="sub sub-TWK">TWK</span> 14 salah dari 30</span><span class="pct">0/14</span><span class="bar"><i></i></span></li><li data-sub="TIU"><span class="sname"><span class="sub sub-TIU">TIU</span> 21 salah dari 35</span><span class="pct">0/21</span><span class="bar"><i></i></span></li><li data-sub="TKP"><span class="sname"><span class="sub sub-TKP">TKP</span> 20 salah dari 45</span><span class="pct">0/20</span><span class="bar"><i></i></span></li></ul>
+</div>
 <div class="pills" role="toolbar" aria-label="Saring soal">
 <button type="button" class="pill" data-f="all" aria-pressed="true">Semua</button>
 <button type="button" class="pill" data-f="TWK" aria-pressed="false">TWK</button>
@@ -130,11 +181,15 @@ math{math-style:normal;font-size:1.08em}
 <button type="button" class="pill" data-f="TKP" aria-pressed="false">TKP</button>
 <button type="button" class="pill" data-f="todo" aria-pressed="false">Belum paham</button>
 </div>
+<div class="railmore" id="railmore">
+<ul class="subs"><li data-sub="TWK"><span class="sname"><span class="sub sub-TWK">TWK</span> 14 salah dari 30</span><span class="pct">0/14</span><span class="bar"><i></i></span></li><li data-sub="TIU"><span class="sname"><span class="sub sub-TIU">TIU</span> 21 salah dari 35</span><span class="pct">0/21</span><span class="bar"><i></i></span></li><li data-sub="TKP"><span class="sname"><span class="sub sub-TKP">TKP</span> 20 salah dari 45</span><span class="pct">0/20</span><span class="bar"><i></i></span></li></ul>
 <nav class="grid" aria-label="Nomor soal"><span class="cell ok" aria-hidden="true">1</span><button type="button" class="cell" data-n="2" aria-label="Soal 2">2</button><button type="button" class="cell" data-n="3" aria-label="Soal 3">3</button><button type="button" class="cell" data-n="4" aria-label="Soal 4">4</button><span class="cell ok" aria-hidden="true">5</span><span class="cell ok" aria-hidden="true">6</span><span class="cell ok" aria-hidden="true">7</span><span class="cell ok" aria-hidden="true">8</span><button type="button" class="cell" data-n="9" aria-label="Soal 9">9</button><button type="button" class="cell" data-n="10" aria-label="Soal 10">10</button><button type="button" class="cell" data-n="11" aria-label="Soal 11">11</button><span class="cell ok" aria-hidden="true">12</span><span class="cell ok" aria-hidden="true">13</span><button type="button" class="cell" data-n="14" aria-label="Soal 14">14</button><span class="cell ok" aria-hidden="true">15</span><span class="cell ok" aria-hidden="true">16</span><span class="cell ok" aria-hidden="true">17</span><button type="button" class="cell" data-n="18" aria-label="Soal 18">18</button><button type="button" class="cell" data-n="19" aria-label="Soal 19">19</button><span class="cell ok" aria-hidden="true">20</span><span class="cell ok" aria-hidden="true">21</span><span class="cell ok" aria-hidden="true">22</span><button type="button" class="cell" data-n="23" aria-label="Soal 23">23</button><span class="cell ok" aria-hidden="true">24</span><button type="button" class="cell" data-n="25" aria-label="Soal 25">25</button><span class="cell ok" aria-hidden="true">26</span><button type="button" class="cell" data-n="27" aria-label="Soal 27">27</button><button type="button" class="cell" data-n="28" aria-label="Soal 28">28</button><button type="button" class="cell" data-n="29" aria-label="Soal 29">29</button><span class="cell ok" aria-hidden="true">30</span><span class="cell ok" aria-hidden="true">31</span><span class="cell ok" aria-hidden="true">32</span><button type="button" class="cell" data-n="33" aria-label="Soal 33">33</button><span class="cell ok" aria-hidden="true">34</span><button type="button" class="cell" data-n="35" aria-label="Soal 35">35</button><span class="cell ok" aria-hidden="true">36</span><span class="cell ok" aria-hidden="true">37</span><button type="button" class="cell" data-n="38" aria-label="Soal 38">38</button><button type="button" class="cell" data-n="39" aria-label="Soal 39">39</button><button type="button" class="cell" data-n="40" aria-label="Soal 40">40</button><button type="button" class="cell" data-n="41" aria-label="Soal 41">41</button><button type="button" class="cell" data-n="42" aria-label="Soal 42">42</button><button type="button" class="cell" data-n="43" aria-label="Soal 43">43</button><button type="button" class="cell" data-n="44" aria-label="Soal 44">44</button><button type="button" class="cell" data-n="45" aria-label="Soal 45">45</button><span class="cell ok" aria-hidden="true">46</span><button type="button" class="cell" data-n="47" aria-label="Soal 47">47</button><span class="cell ok" aria-hidden="true">48</span><button type="button" class="cell" data-n="49" aria-label="Soal 49">49</button><button type="button" class="cell" data-n="50" aria-label="Soal 50">50</button><button type="button" class="cell" data-n="51" aria-label="Soal 51">51</button><button type="button" class="cell" data-n="52" aria-label="Soal 52">52</button><button type="button" class="cell" data-n="53" aria-label="Soal 53">53</button><button type="button" class="cell" data-n="54" aria-label="Soal 54">54</button><span class="cell ok" aria-hidden="true">55</span><span class="cell ok" aria-hidden="true">56</span><span class="cell ok" aria-hidden="true">57</span><span class="cell ok" aria-hidden="true">58</span><span class="cell ok" aria-hidden="true">59</span><span class="cell ok" aria-hidden="true">60</span><button type="button" class="cell" data-n="61" aria-label="Soal 61">61</button><span class="cell ok" aria-hidden="true">62</span><button type="button" class="cell" data-n="63" aria-label="Soal 63">63</button><button type="button" class="cell" data-n="64" aria-label="Soal 64">64</button><button type="button" class="cell" data-n="65" aria-label="Soal 65">65</button><button type="button" class="cell" data-n="66" aria-label="Soal 66">66</button><button type="button" class="cell" data-n="67" aria-label="Soal 67">67</button><button type="button" class="cell" data-n="68" aria-label="Soal 68">68</button><button type="button" class="cell" data-n="69" aria-label="Soal 69">69</button><span class="cell ok" aria-hidden="true">70</span><span class="cell ok" aria-hidden="true">71</span><button type="button" class="cell" data-n="72" aria-label="Soal 72">72</button><button type="button" class="cell" data-n="73" aria-label="Soal 73">73</button><button type="button" class="cell" data-n="74" aria-label="Soal 74">74</button><span class="cell ok" aria-hidden="true">75</span><span class="cell ok" aria-hidden="true">76</span><span class="cell ok" aria-hidden="true">77</span><button type="button" class="cell" data-n="78" aria-label="Soal 78">78</button><span class="cell ok" aria-hidden="true">79</span><span class="cell ok" aria-hidden="true">80</span><span class="cell ok" aria-hidden="true">81</span><button type="button" class="cell" data-n="82" aria-label="Soal 82">82</button><span class="cell ok" aria-hidden="true">83</span><span class="cell ok" aria-hidden="true">84</span><button type="button" class="cell" data-n="85" aria-label="Soal 85">85</button><button type="button" class="cell" data-n="86" aria-label="Soal 86">86</button><span class="cell ok" aria-hidden="true">87</span><span class="cell ok" aria-hidden="true">88</span><span class="cell ok" aria-hidden="true">89</span><button type="button" class="cell" data-n="90" aria-label="Soal 90">90</button><span class="cell ok" aria-hidden="true">91</span><span class="cell ok" aria-hidden="true">92</span><span class="cell ok" aria-hidden="true">93</span><button type="button" class="cell" data-n="94" aria-label="Soal 94">94</button><span class="cell ok" aria-hidden="true">95</span><span class="cell ok" aria-hidden="true">96</span><button type="button" class="cell" data-n="97" aria-label="Soal 97">97</button><button type="button" class="cell" data-n="98" aria-label="Soal 98">98</button><span class="cell ok" aria-hidden="true">99</span><button type="button" class="cell" data-n="100" aria-label="Soal 100">100</button><button type="button" class="cell" data-n="101" aria-label="Soal 101">101</button><span class="cell ok" aria-hidden="true">102</span><button type="button" class="cell" data-n="103" aria-label="Soal 103">103</button><span class="cell ok" aria-hidden="true">104</span><span class="cell ok" aria-hidden="true">105</span><span class="cell ok" aria-hidden="true">106</span><span class="cell ok" aria-hidden="true">107</span><button type="button" class="cell" data-n="108" aria-label="Soal 108">108</button><span class="cell ok" aria-hidden="true">109</span><button type="button" class="cell" data-n="110" aria-label="Soal 110">110</button></nav>
 <p class="legend"><i style="border-color:#E9B4AE"></i>belum dicoba<i style="border-color:var(--ink)"></i>sudah dicoba<i style="background:var(--hg);border-color:var(--green)"></i>paham<i style="background:#EEF0F3;border-color:var(--rule)"></i>tipe dihapus. Angka pucat: jawabanmu benar.</p>
 <button type="button" class="linkbtn" id="openrules">Lihat semua aturan singkat</button>
 <p class="keys"><kbd>A</kbd> sampai <kbd>E</kbd> menjawab. <kbd>→</kbd> lanjut. <kbd>←</kbd> kembali.</p>
+</div>
 </aside>
+
 <main class="stagewrap">
 <ol class="stepper" aria-label="Tahap belajar">
 <li><button type="button" data-s="1"><b>1</b>Coba lagi</button></li>
@@ -2741,6 +2796,10 @@ function rail(){
     c.className='cell'+(m.skip?' skip':'')+(s.done?' done':(s.try?' seen':''))+(n===cur?' cur':'')+(visible().includes(n)?'':' dim');});
   const done=ORDER.filter(n=>S(n).done).length;
   document.getElementById('donecount').textContent=done;
+  const v=visible(),i=v.indexOf(cur);
+  document.getElementById('mcur').textContent=cur?('Soal '+cur):'Selesai';
+  document.getElementById('mdone').textContent=done+' dari '+ORDER.length+' paham';
+  document.getElementById('mprev').disabled=i<=0;document.getElementById('mnext').disabled=i<0||i>=v.length-1;
   document.querySelectorAll('.subs li').forEach(li=>{const k=li.dataset.sub,all=ORDER.filter(n=>meta[n].sub===k),d=all.filter(n=>S(n).done).length;
     li.querySelector('.bar i').style.width=(100*d/all.length)+'%';li.querySelector('.pct').textContent=d+'/'+all.length;});
 }
@@ -2792,12 +2851,18 @@ function next(){const v=visible(),i=v.indexOf(cur);const rest=v.slice(i+1).conca
 function prev(){const v=visible(),i=v.indexOf(cur);if(i>0)open(v[i-1]);}
 function finished(){cur=null;stageEl.innerHTML='<p class="done-msg">Semua soal di daftar ini sudah kamu tandai paham.</p><p>Buka lagi 3 hari dan 7 hari dari sekarang. Pilih pill "Semua", lalu kerjakan ulang tahap Coba lagi.</p><div class="actions"><button class="btn primary" id="reset">Mulai ulang putaran</button></div>';
   document.getElementById('reset').onclick=()=>{ORDER.forEach(n=>{st[n]={}});save();open(visible()[0]||ORDER[0]);};rail();}
-document.querySelectorAll('button.cell').forEach(c=>c.onclick=()=>open(+c.dataset.n));
+const railEl=document.getElementById('rail'),mlist=document.getElementById('mlist');
+const closeList=()=>{railEl.classList.remove('open');mlist.setAttribute('aria-expanded','false');};
+mlist.onclick=()=>{const o=railEl.classList.toggle('open');mlist.setAttribute('aria-expanded',o);};
+document.getElementById('mprev').onclick=()=>{closeList();prev();};
+document.getElementById('mnext').onclick=()=>{closeList();const v=visible(),i=v.indexOf(cur);if(i>=0&&i<v.length-1)open(v[i+1]);};
+document.addEventListener('click',ev=>{if(railEl.classList.contains('open')&&!railEl.contains(ev.target))closeList();});
+document.querySelectorAll('button.cell').forEach(c=>c.onclick=()=>{closeList();open(+c.dataset.n);});
 document.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{filter=p.dataset.f;document.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',x===p));
   const v=visible();if(!v.includes(cur)){const n=v.find(z=>!S(z).done)||v[0];n?open(n):finished();}else rail();});
 document.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>showStage(+b.dataset.s));
 const ov=document.getElementById('rulesov');
-document.getElementById('openrules').onclick=()=>{ov.hidden=false;ov.querySelector('.close').focus();};
+document.getElementById('openrules').onclick=()=>{closeList();ov.hidden=false;ov.querySelector('.close').focus();};
 ov.onclick=ev=>{if(ev.target===ov||ev.target.classList.contains('close'))ov.hidden=true;};
 ov.querySelectorAll('.rules button').forEach(b=>b.onclick=()=>{ov.hidden=true;open(+b.dataset.n,2);});
 document.addEventListener('keydown',ev=>{
